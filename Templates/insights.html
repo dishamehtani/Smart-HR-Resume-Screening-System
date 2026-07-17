@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume Insights</title>
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #0f172a;
+      color: white;
+      padding: 30px;
+    }
+    .navbar {
+      background: #0f172a;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .navbar a {
+      color: #f8fafc;
+      margin: 0 15px;
+      text-decoration: none;
+    }
+    .navbar a:hover {
+      background-color:  #1e293b;
+      color:  #22d3ee;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .active {
+      font-weight: bold;
+      background-color: #1e293b;
+      padding: 8px 12px;
+      border-radius: 5px;
+      color: #38bdf8 !important;
+      box-shadow: 0 0 12px #38bdf8;
+    }
+    .logout {
+      background-color: red;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+    .logout:hover {
+      background-color: darkred;
+    }
+    h1 {
+      text-align: center;
+      color: white;
+      margin-bottom: 40px;
+      animation: slideIn 1.2s ease-in-out;
+    }
+    @keyframes slideIn {
+      from { transform: translateY(-30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .charts-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+    .chart-card {
+      background-color: #1c2c50;
+      border-radius: 12px;
+      padding: 20px;
+      width: 360px;
+      height: 430px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
+    }
+    .chart-card canvas {
+      width: 100% !important;
+      height: 270px !important;
+    }
+    .chart-card h2 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: white;
+    }
+    #customSkills {
+      background-color: #1F2937;
+      color: white;
+      border: 1px solid #4B5563;
+      border-radius: 5px;
+      width: 90%;
+    }
+    .select2-container--classic .select2-selection--multiple {
+      background-color: #1F2937;
+      border: 1px solid #4B5563;
+      border-radius: 6px;
+      color: white;
+    }
+    .select2-container--classic .select2-results__option--highlighted {
+      background-color: #6B7280 !important;
+      color: white;
+    }
+    .select2-container--classic .select2-selection__choice {
+      background-color: #4B5563;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<div class="navbar">
+  <div>
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('contact') }}">Contact Us</a>
+    <a href="{{ url_for('help') }}">Help</a>
+    <a href="{{ url_for('highlight_keywords') }}">Highlights</a>
+    <a href="{{ url_for('insights') }}" class="{{ 'active' if request.path == url_for('insights') else '' }}">Insights</a>
+  </div>
+  <div>
+    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+  </div>
+</div>
+
+<h1 data-aos="fade-down">Resume Insights 📊</h1>
+
+<div class="charts-wrapper">
+  <!-- Pie Chart for Skills -->
+  <div class="chart-card" data-aos="fade-up">
+    <h2>Top Skills</h2>
+    <label for="customSkills">Choose Skills to Display:</label>
+    <select multiple id="customSkills" onchange="updateSkillChartFromCustom()">
+      {% for skill in skill_labels %}
+        <option value="{{ skill }}">{{ skill }}</option>
+      {% endfor %}
+    </select>
+    <canvas id="skillChart"></canvas>
+  </div>
+
+  <!-- Bar Chart for CGPA -->
+  <div class="chart-card" data-aos="fade-up" data-aos-delay="200">
+    <h2>CGPA Distribution</h2>
+    <canvas id="cgpaChart"></canvas>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+  Chart.register(ChartDataLabels);
+
+  $(document).ready(function () {
+    $('#customSkills').select2({
+      placeholder: "Select skills to display",
+      width: '100%',
+      theme: 'classic'
+    });
+  });
+
+  let skillLabels = {{ skill_labels | tojson }};
+  let skillCounts = {{ skill_counts | tojson }};
+  let cgpaLabels = {{ cgpa_labels | tojson }};
+  let cgpaCounts = {{ cgpa_counts | tojson }};
+
+  const skillColors = [
+    "#bf5252", "#529c99", "#FFCE56", "#8E44AD", "#2ECC71",
+    "#F39C12", "#3498DB", "#468f89", "#9078cf", "#4085ad"
+  ];
+
+  const skillChartCanvas = document.getElementById("skillChart").getContext("2d");
+
+  let skillChart = new Chart(skillChartCanvas, {
+    type: "pie",
+    data: {
+      labels: skillLabels.slice(0, 7),
+      datasets: [{
+        data: skillCounts.slice(0, 7),
+        backgroundColor: skillColors
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: {
+        animateScale: true,
+        duration: 1500
+      },
+      plugins: {
+        legend: {
+          position: "bottom",
+          labels: {
+            color: "white",
+            font: { size: 13 }
+          }
+        }
+      }
+    }
+  });
+
+  function updateSkillChartFromCustom() {
+    const selectedSkills = $('#customSkills').val() || [];
+    const filteredLabels = [];
+    const filteredCounts = [];
+
+    skillLabels.forEach((label, index) => {
+      if (selectedSkills.includes(label)) {
+        filteredLabels.push(label);
+        filteredCounts.push(skillCounts[index]);
+      }
+    });
+
+    skillChart.data.labels = filteredLabels;
+    skillChart.data.datasets[0].data = filteredCounts;
+    skillChart.update();
+  }
+
+  // Bar Chart for CGPA
+   let cgpaChart = new Chart(document.getElementById("cgpaChart"), {
+    type: "bar",
+    data: {
+      labels: cgpaLabels,
+      datasets: [{
+        label: "Number of Students",
+        data: cgpaCounts,
+        backgroundColor: "#3498DB",
+        borderRadius: 6,
+        barThickness: 40
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      layout: {
+        padding: { top: 10, bottom: 10 }
+      },
+      hover: {
+        mode: 'nearest',
+        intersect: true
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { stepSize: 1, color: "white" }
+        },
+        x: {
+          ticks: { color: "white" }
+        }
+      },
+      plugins: {
+        tooltip: {
+          enabled: true,
+          callbacks: {
+            label: function (tooltipItem) {
+              let range = tooltipItem.label;
+              let count = tooltipItem.raw;
+              return `CGPA ${range}: ${count} students`;
+            }
+          }
+        },
+        legend: { display: false }
+      }
+    }
+  });
+
+</script>
+
+
+</body>
+</html>

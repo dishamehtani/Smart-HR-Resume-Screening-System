@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Resume Parser AI</title>
+
+    <!-- Bootstrap + AOS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            background-color:#0f172a;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .navbar {
+          background: #0f172a;
+          padding: 15px;
+        }
+
+        .navbar a {
+          color: #f8fafc;
+          margin: 0 15px;
+          text-decoration: none;
+        }
+
+        .navbar a:hover {
+          background-color: #1e293b;
+          color: #22d3ee;
+          padding: 8px 12px;
+          border-radius: 8px;
+          transition: 0.3s;
+        }
+
+        .active {
+          font-weight: bold;
+          background-color:#1e293b;
+          padding: 8px 12px;
+          border-radius: 5px;
+          color: #38bdf8 !important;
+          box-shadow: 0 0 12px #38bdf8;
+        }
+
+        .container {
+            background-color: #1c2c50;
+            padding: 40px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        h2, h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .icon {
+            font-size: 30px;
+            color: #FACC15;
+        }
+
+        .feature-box, .tech-box, .future-box {
+            background-color: #293f72;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            transition: 0.3s;
+        }
+
+        .feature-box:hover, .tech-box:hover, .future-box:hover {
+            background-color: #3d5eac;
+            transform: scale(1.02);
+        }
+
+        .btn-primary:hover {
+            background-color: #2563EB;
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar d-flex justify-content-between align-items-center">
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('about') }}" class="{{ 'active' if request.path == url_for('about') else '' }}">
+                About
+            </a>
+            <a href="{{ url_for('contact') }}">Contact Us</a>
+            <a href="{{ url_for('help') }}">Help</a>
+            <a href="{{ url_for('highlight_keywords') }}">Highlights</a>
+            <a href="{{ url_for('insights') }}">Insights</a>
+        </div>
+        <div>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h2 data-aos="fade-down"><i class="fas fa-robot icon"></i> About Resume Parser AI</h2>
+        <p class="text-center" data-aos="fade-up">Resume Parser AI is an <strong>AI-powered system</strong> that automatically extracts key information from resumes, helping recruiters <strong>filter and analyze candidates</strong> more efficiently.</p>
+
+        <h3 data-aos="zoom-in"><i class="fas fa-star icon"></i> Key Features</h3>
+        <div class="feature-box" data-aos="fade-up">
+            <ul>
+                <li><strong>📂 Automated Resume Parsing:</strong> Extracts Name, Email, Phone, Skills, CGPA, Education.</li>
+                <li><strong>🔍 AI-Based Skill Matching:</strong> Identifies relevant skills using NLP techniques.</li>
+                <li><strong>⚡ Quick Resume Filtering:</strong> Filter by CGPA, 10th/12th marks, skills.</li>
+                <li><strong>📊 Export to CSV/Excel:</strong> Download parsed data for analysis.</li>
+                <li><strong>🎨 User-Friendly Interface:</strong> Modern, responsive, and interactive dashboard.</li>
+            </ul>
+        </div>
+
+        <h3 data-aos="zoom-in"><i class="fas fa-code icon"></i> Technologies Used</h3>
+        <div class="tech-box" data-aos="fade-up">
+            <ul>
+                <li><strong>📝 Python & Flask:</strong> Backend processing logic.</li>
+                <li><strong>📜 PyPDF2:</strong> Reads and extracts text from PDFs.</li>
+                <li><strong>🧠 SpaCy NLP:</strong> Extracts and processes skills/keywords.</li>
+                <li><strong>📊 Pandas:</strong> DataFrame for data manipulation and filtering.</li>
+                <li><strong>🎨 Bootstrap & CSS:</strong> Stylish and responsive UI.</li>
+            </ul>
+        </div>
+
+        <h3 data-aos="zoom-in"><i class="fas fa-cogs icon"></i> How It Works</h3>
+        <div class="feature-box" data-aos="fade-up">
+            <ol>
+                <li><strong>🖥️ Upload Resumes:</strong> Upload a folder of PDF resumes.</li>
+                <li><strong>📝 AI Parsing:</strong> Extracts all important info like name, skills, CGPA, etc.</li>
+                <li><strong>🎯 Apply Filters:</strong> Filter based on skills, CGPA, or marks.</li>
+                <li><strong>📤 Export:</strong> Download processed data in Excel/CSV format.</li>
+            </ol>
+        </div>
+
+        <h3 data-aos="zoom-in"><i class="fas fa-rocket icon"></i> Future Scope</h3>
+        <div class="future-box" data-aos="fade-up">
+            <ul>
+                <li>📌 Job Portal Integration (LinkedIn, Naukri, etc.)</li>
+                <li>📌 Experience/Non-Experience filtering support.</li>
+                <li>📌 Support for Diploma-only candidates (e.g., Pharma IT).</li>
+                <li>📌 DOCX, TXT parsing support.</li>
+                <li>📌 Real-time analytics and AI-based ranking.</li>
+            </ul>
+        </div>
+
+        <h3 data-aos="zoom-in"><i class="fas fa-envelope icon"></i> Contact Us</h3>
+        <div class="text-center" data-aos="fade-up">
+            <p>📧 Email: support@resumeparserai.com</p>
+            <p>🌐 Website: <a href="#" class="text-light">www.resumeparserai.com</a></p>
+            <p>📍 Location: Pune, India</p>
+        </div>
+
+        <div class="text-center">
+            <a href="{{ url_for('index') }}" class="btn btn-primary mt-3">Back to Home</a>
+        </div>
+    </div>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init();</script>
+
+</body>
+</html>

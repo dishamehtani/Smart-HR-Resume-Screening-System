@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support | Resume Parser AI</title>
+
+    <!-- Bootstrap + AOS (Animate On Scroll) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .navbar {
+          background: #0f172a;
+          padding: 15px;
+        }
+
+        .navbar a {
+          color: #f8fafc;
+          margin: 0 15px;
+          text-decoration: none;
+        }
+
+        .navbar a:hover {
+          background-color: #1e293b;
+          color: #22d3ee;
+          padding: 8px 12px;
+          border-radius: 8px;
+          transition: 0.3s;
+        }
+
+        .active {
+          font-weight: bold;
+          background-color: #1e293b;
+          padding: 8px 12px;
+          border-radius: 5px;
+          color: #38bdf8 !important;
+          box-shadow: 0 0 12px #38bdf8;
+        }
+
+        .container {
+            background-color: #1c2c50;
+            padding: 40px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        h2, h3 {
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 28px;
+            color: #FACC15;
+        }
+
+        .section-box {
+            background-color: #293f72;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+        .section-box:hover {
+            background-color: #3d5eac;
+            transform: scale(1.02);
+        }
+
+        .btn-primary:hover {
+            background-color: #2563EB;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar d-flex justify-content-between align-items-center">
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact Us</a>
+            <a href="{{ url_for('help') }}" class="{{ 'active' if request.path == url_for('help') else '' }}">
+                Help
+            </a>
+            <a href="{{ url_for('highlight_keywords') }}">Highlights</a>
+            <a href="{{ url_for('insights') }}">Insights</a>
+        </div>
+        <div>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 data-aos="zoom-in"><i class="fas fa-question-circle icon"></i> Help & Support</h2>
+        <p class="text-center" data-aos="fade-in">Welcome to the Resume Parser AI Help Center! Find answers to your questions, troubleshoot issues, and learn how to use the system.</p>
+
+        <!-- Steps -->
+        <h3 data-aos="zoom-in-up"><i class="fas fa-book icon"></i> How to Use Resume Parser AI</h3>
+        <div class="section-box" data-aos="fade-up">
+            <ol>
+                <li><strong>📂 Upload Resumes:</strong> Click "Process Resumes" and select a folder containing PDF resumes.</li>
+                <li><strong>📊 Parsing & Extraction:</strong> The system extracts key details (Name, Email, Skills, CGPA, etc.).</li>
+                <li><strong>🎯 Apply Filters:</strong> Filter resumes based on CGPA, 10th & 12th marks, and skills.</li>
+                <li><strong>📤 Export Data:</strong> Download parsed resumes as CSV or Excel files.</li>
+                <li><strong>📧 Contact Support:</strong> If you need help, use the contact section below.</li>
+            </ol>
+        </div>
+
+        <!-- FAQs -->
+        <h3 data-aos="zoom-in-up"><i class="fas fa-info-circle icon"></i> Frequently Asked Questions (FAQs)</h3>
+        <div class="section-box" data-aos="fade-up">
+            <p><strong>Q1:</strong> What file formats does the parser support?</p>
+            <p>✅ PDF only (for now).</p>
+
+            <p><strong>Q2:</strong> How do I apply filters?</p>
+            <p>✅ After processing, you'll see options for CGPA, 10th/12th % and skills.</p>
+
+            <p><strong>Q3:</strong> Why is resume data missing?</p>
+            <p>✅ Ensure your resume is clearly structured (Name, Education, Skills).</p>
+
+            <p><strong>Q4:</strong> Can I upload multiple resumes?</p>
+            <p>✅ Yes, you can process entire folders.</p>
+        </div>
+
+        <!-- Troubleshooting -->
+        <h3 data-aos="zoom-in-up"><i class="fas fa-tools icon"></i> Troubleshooting</h3>
+        <div class="section-box" data-aos="fade-up">
+            <p><strong>🚨 Issue 1:</strong> No resumes detected</p>
+            <p>✔️ Check folder path and make sure it contains PDFs.</p>
+
+            <p><strong>🚨 Issue 2:</strong> Filters not working</p>
+            <p>✔️ Only use numbers for CGPA or percentages.</p>
+
+            <p><strong>🚨 Issue 3:</strong> Errors during parsing</p>
+            <p>✔️ Try converting resumes to standard PDF format.</p>
+        </div>
+
+        <!-- Contact -->
+        <h3 data-aos="zoom-in-up"><i class="fas fa-envelope icon"></i> Contact Support</h3>
+        <div class="text-center" data-aos="fade-up">
+            <p>📧 <a href="mailto:support@resumeparserai.com" class="text-light">support@resumeparserai.com</a></p>
+            <p>🌐 <a href="#" class="text-light">www.resumeparserai.com</a></p>
+            <p>📍 Pune, India</p>
+            <a href="{{ url_for('index') }}" class="btn btn-primary mt-3">Back to Home</a>
+        </div>
+    </div>
+
+    <!-- Animate on scroll script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init();</script>
+
+</body>
+</html>
