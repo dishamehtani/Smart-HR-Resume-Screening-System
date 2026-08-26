@@ -1,106 +1,210 @@
-# 🤖 Smart HR Resume Screening System
+# Smart-HR-Resume-Screening-System
 
-An AI-powered resume screening system designed to help recruiters analyze resumes, extract relevant information, and identify candidates based on their skills and qualifications.
+## Overview
 
-## 📌 Overview
+**Smart HR Resume Screening System** is a web-based application designed to assist recruiters in analyzing resumes, identifying relevant candidate information, and simplifying the initial recruitment screening process.
 
-The **Smart HR Resume Screening System** automates the initial resume screening process using **Python, Flask, and Natural Language Processing (NLP)**.
+The application provides an organized platform where resumes can be processed and analyzed to extract useful candidate information, highlight important details, and generate insights that can support recruiter evaluation.
 
-Instead of manually reviewing every resume, the system analyzes uploaded resumes, extracts important information, and helps identify candidates whose skills match the requirements.
+The main objective of this project is to reduce manual effort during initial resume screening and provide recruiters with a structured approach to reviewing candidate profiles.
 
-## ✨ Features
+## Features
 
-* 📄 Upload and process resumes
-* 🔍 Extract important information from resumes
-* 🧠 NLP-based resume analysis
-* 💼 Identify and match candidate skills
-* 📊 Analyze candidate information
-* ⚡ Faster initial resume screening
-* 🌐 User-friendly web interface
+### Resume Processing
 
-## 🛠️ Technologies Used
+* Upload and process candidate resumes.
+* Extract relevant information from resume content.
+* Organize candidate information for easier evaluation.
+* Process resume data for further analysis.
 
-* **Python**
-* **Flask**
-* **NLP**
-* **spaCy**
-* **Pandas**
-* **HTML**
-* **CSS**
-* **JavaScript**
+### Resume Analysis
 
-## 📂 Project Structure
+* Analyze resume content automatically.
+* Identify relevant skills and qualifications.
+* Highlight important information within resumes.
+* Generate useful insights from candidate data.
+* Assist recruiters during the initial screening process.
 
-```text
+### Candidate Insights
+
+* View analyzed candidate information.
+* Highlight relevant resume content.
+* Generate structured candidate insights.
+* Support efficient candidate evaluation.
+
+### User Authentication
+
+* User login functionality.
+* Forgot password functionality.
+* OTP-based verification.
+* Password reset functionality.
+* Controlled access to application features.
+
+### Help and Support
+
+* Dedicated Help page for application guidance.
+* Contact page for user queries.
+* About page containing information about the platform.
+
+## Tech Stack
+
+* **Python** — Backend programming
+* **Flask** — Web application framework
+* **HTML** — Web page structure
+* **CSS** — Application styling
+* **JavaScript** — Frontend functionality
+* **CSV** — Resume data storage and processing
+* **Microsoft Excel** — Structured resume data storage and analysis
+
+## Project Structure
+
+```text id="as8nlo"
 Smart-HR-Resume-Screening-System/
 │
-├── app.py
-├── templates/
-│   └── index.html
+├── arp.py                         # Python application module
+├── prp.py                         # Python application module
 │
-├── static/
-│   ├── css/
-│   └── js/
+├── Templates/                     # HTML templates
+│   ├── index.html                 # Main application page
+│   ├── login.html                 # User login page
+│   ├── uploaded.html              # Resume upload/result page
+│   ├── highlight.html             # Highlighted resume information
+│   ├── insights.html              # Candidate insights page
+│   ├── forgot_password.html       # Password recovery page
+│   ├── verify_otp.html            # OTP verification page
+│   ├── reset_password.html        # Password reset page
+│   ├── about.html                 # About the application
+│   ├── help.html                  # Help and guidance page
+│   └── contact.html               # Contact page
 │
-├── uploads/
-│
-├── requirements.txt
-└── README.md
+├── filtered_resume_data.xlsx      # Processed resume data
+├── resume_data.csv                # Resume data in CSV format
+├── resume_data.xlsx               # Resume data in Excel format
+└── README.md                      # Project documentation
 ```
 
-> The exact file structure may vary depending on the current version of the project.
+## Installation & Setup
 
-## ⚙️ How to Run
+1. **Clone the repository:**
 
-### 1. Clone the repository
-
-```bash
+```bash id="4b2r1d"
 git clone https://github.com/dishamehtani/Smart-HR-Resume-Screening-System.git
-```
-
-### 2. Open the project folder
-
-```bash
 cd Smart-HR-Resume-Screening-System
 ```
 
-### 3. Install dependencies
+2. **Create a virtual environment:**
 
-```bash
+```bash id="gx7t7w"
+python -m venv venv
+```
+
+3. **Activate the virtual environment:**
+
+**Windows:**
+
+```bash id="d13k6f"
+venv\Scripts\activate
+```
+
+**macOS/Linux:**
+
+```bash id="vxlh3p"
+source venv/bin/activate
+```
+
+4. **Install the required dependencies:**
+
+```bash id="kr46jo"
 pip install -r requirements.txt
 ```
 
-### 4. Run the application
+5. **Run the application:**
 
-```bash
-python app.py
+```bash id="wqg0lv"
+python <main-file>.py
 ```
 
-### 5. Open in your browser
+Replace `<main-file>` with the main application file (`arp.py` or `prp.py`).
 
-```text
+6. **Open the application in your browser:**
+
+```text id="kmhp4w"
 http://127.0.0.1:5000/
 ```
 
-## 🎯 Purpose
+## How It Works
 
-The main purpose of this project is to demonstrate how **AI and NLP can be used in recruitment** to reduce manual effort during the initial resume screening process.
+1. The user logs into the application.
+2. A candidate resume is uploaded for processing.
+3. The application extracts and analyzes relevant resume information.
+4. Important candidate details and skills are identified.
+5. Relevant information can be viewed through the **Highlight Page**.
+6. Candidate-related analysis is presented through the **Insights Page**.
+7. The generated information assists the recruiter during initial candidate evaluation.
 
-## 🚀 Future Improvements
+## Application Pages
 
-* Add advanced candidate ranking
-* Improve skill matching accuracy
-* Add recruiter dashboard
-* Support more resume formats
-* Add database integration
-* Implement advanced AI-based candidate recommendations
+| Page                   | Description                                |
+| ---------------------- | ------------------------------------------ |
+| `index.html`           | Main application interface                 |
+| `login.html`           | Handles user login                         |
+| `uploaded.html`        | Handles uploaded resume information        |
+| `highlight.html`       | Displays highlighted resume information    |
+| `insights.html`        | Displays candidate analysis and insights   |
+| `forgot_password.html` | Handles password recovery requests         |
+| `verify_otp.html`      | Handles OTP verification                   |
+| `reset_password.html`  | Allows users to reset their password       |
+| `about.html`           | Provides information about the application |
+| `help.html`            | Provides application guidance and help     |
+| `contact.html`         | Provides the contact interface             |
 
-## 👩‍💻 Author
+## Application Workflow
 
-**Disha Mehtani**
+```text id="gzy3fj"
+Login
+    ↓
+Resume Upload
+    ↓
+Resume Processing
+    ↓
+Candidate Information Extraction
+    ↓
+Resume Analysis
+    ↓
+Highlight Relevant Information
+    ↓
+Generate Candidate Insights
+    ↓
+Recruiter Evaluation
+```
 
-MCA Student | AI & Machine Learning | Cybersecurity | Web Development
+## Use Cases
 
+* Automating the initial resume screening process.
+* Processing and organizing candidate resume information.
+* Identifying relevant candidate skills and qualifications.
+* Highlighting important information from resumes.
+* Generating candidate insights for recruiter evaluation.
+* Reducing repetitive manual effort during resume screening.
+* Demonstrating the use of automated analysis in recruitment.
 
+## Future Enhancements
 
-⭐ If you find this project useful, consider giving the repository a star!
+* Advanced candidate ranking and scoring.
+* Job description and resume matching.
+* Improved skill identification and analysis.
+* Multiple resume comparison.
+* Recruiter dashboard for candidate management.
+* Database integration for candidate records.
+* Advanced AI-based candidate recommendations.
+* Role-based user authentication.
+* Improved analytics and visualization.
+* Cloud deployment for broader accessibility.
+
+## Contribution
+
+Feel free to fork the repository, submit issues, or contribute through pull requests.
+
+## Disclaimer
+
+This project is developed for **educational purposes**. The generated candidate analysis is intended to assist with initial resume screening and should not be used as the sole basis for recruitment or hiring decisions.
