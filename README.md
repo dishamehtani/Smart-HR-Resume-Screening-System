@@ -1,3 +1,4 @@
+
 # Smart-HR-Resume-Screening-System
 
 ## Overview
@@ -58,7 +59,7 @@ The main objective of this project is to reduce manual effort during initial res
 
 ## Project Structure
 
-```text id="as8nlo"
+```text
 Smart-HR-Resume-Screening-System/
 │
 ├── arp.py                         # Python application module
@@ -71,7 +72,7 @@ Smart-HR-Resume-Screening-System/
 │   ├── highlight.html             # Highlighted resume information
 │   ├── insights.html              # Candidate insights page
 │   ├── forgot_password.html       # Password recovery page
-│   ├── verify_otp.html            # OTP verification page
+│   ├── verify_otp.html             # OTP verification page
 │   ├── reset_password.html        # Password reset page
 │   ├── about.html                 # About the application
 │   ├── help.html                  # Help and guidance page
@@ -87,14 +88,14 @@ Smart-HR-Resume-Screening-System/
 
 1. **Clone the repository:**
 
-```bash id="4b2r1d"
+```bash
 git clone https://github.com/dishamehtani/Smart-HR-Resume-Screening-System.git
 cd Smart-HR-Resume-Screening-System
 ```
 
 2. **Create a virtual environment:**
 
-```bash id="gx7t7w"
+```bash
 python -m venv venv
 ```
 
@@ -102,25 +103,25 @@ python -m venv venv
 
 **Windows:**
 
-```bash id="d13k6f"
+```bash
 venv\Scripts\activate
 ```
 
 **macOS/Linux:**
 
-```bash id="vxlh3p"
+```bash
 source venv/bin/activate
 ```
 
 4. **Install the required dependencies:**
 
-```bash id="kr46jo"
+```bash
 pip install -r requirements.txt
 ```
 
 5. **Run the application:**
 
-```bash id="wqg0lv"
+```bash
 python <main-file>.py
 ```
 
@@ -128,9 +129,20 @@ Replace `<main-file>` with the main application file (`arp.py` or `prp.py`).
 
 6. **Open the application in your browser:**
 
-```text id="kmhp4w"
+```text
 http://127.0.0.1:5000/
 ```
+
+## Demo Login Credentials
+
+Use the following credentials to log in and explore the application:
+
+| Field | Credentials |
+| ----- | ----------- |
+| Username | `admin` |
+| Password | `disha123` |
+
+These credentials are provided for demonstration and testing purposes only.
 
 ## How It Works
 
@@ -160,7 +172,7 @@ http://127.0.0.1:5000/
 
 ## Application Workflow
 
-```text id="gzy3fj"
+```text
 Login
     ↓
 Resume Upload
