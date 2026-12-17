@@ -132,20 +132,36 @@
     <div class="container">
         <h2 class="text-center mb-4">Resume Parser</h2>
 
-        <!-- Folder Path Form -->
-        <form method="POST">
-            <div class="mb-3">
-                <label for="folder_path" class="form-label">Enter Folder Path:</label>
-                <input type="text" class="form-control" id="folder_path" name="folder_path" required>
-            </div>
-            <button type="submit" name="process_resumes" class="btn btn-primary w-100">Process Resumes</button>
-        </form>
+       <!-- Folder Upload Form -->
+<form method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label for="resume_files" class="form-label">
+            Select Resume Folder:
+        </label>
+
+        <input type="file"
+               class="form-control"
+               id="resume_files"
+               name="resume_files"
+               webkitdirectory
+               multiple
+               required>
+
+        <small class="text-light">
+            Select a folder containing PDF resumes.
+        </small>
+    </div>
+
+    <button type="submit" name="process_resumes"
+            class="btn btn-primary w-100">
+        Process Resumes
+    </button>
+</form>
 
         {% if resumes %}
         <!-- Filter Form -->
         <h3 class="mt-4">Filter Resumes</h3>
         <form method="POST">
-            <input type="hidden" name="folder" value="{{ folder }}">
             <div class="row">
                 <div class="col-md-4">
                     <label for="min_10th" class="form-label">Minimum 10th Percentage:</label>
@@ -255,7 +271,7 @@
     <script>
         window.onload = function () {
             {% if folder_error %}
-                alert("Error: Folder does not exist! Please enter a valid folder path.");
+                alert("Please select a folder containing PDF resumes.");
             {% endif %}
 
             {% if filtered_resumes %}

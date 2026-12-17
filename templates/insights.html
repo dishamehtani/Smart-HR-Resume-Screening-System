@@ -129,6 +129,17 @@
 
 <h1 data-aos="fade-down">Resume Insights 📊</h1>
 
+{% if uploaded_folder %}
+  <p style="text-align: center; color: #38bdf8; margin-bottom: 24px;">
+    Showing insights from uploaded folder: <strong>{{ uploaded_folder }}</strong>
+  </p>
+{% endif %}
+
+{% if no_data %}
+  <div style="max-width: 600px; margin: 20px auto; padding: 16px; border-radius: 10px; background-color: #1c2c50; text-align: center;">
+    No resume data found. Please upload a folder of PDF resumes on the <a href="{{ url_for('index') }}" style="color: #38bdf8;">Home</a> page first.
+  </div>
+{% else %}
 <div class="charts-wrapper">
   <!-- Pie Chart for Skills -->
   <div class="chart-card" data-aos="fade-up">
@@ -148,12 +159,16 @@
     <canvas id="cgpaChart"></canvas>
   </div>
 </div>
+{% endif %}
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
   AOS.init();
+</script>
+{% if not no_data %}
+<script>
   Chart.register(ChartDataLabels);
 
   $(document).ready(function () {
@@ -270,6 +285,7 @@
   });
 
 </script>
+{% endif %}
 
 
 </body>

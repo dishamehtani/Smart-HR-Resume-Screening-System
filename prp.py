@@ -1,4 +1,6 @@
 import os
+import tempfile
+from werkzeug.utils import secure_filename
 import re
 import pandas as pd
 from flask import Flask, render_template, request, flash, redirect, url_for, session
@@ -49,39 +51,66 @@ def about():
 def contact():
     return render_template("contact.html")
 
+def load_uploaded_resumes_df(allow_xlsx=False):
+    csv_path = session.get("resume_csv_path") or os.path.join(os.getcwd(), "resume_data.csv")
+    if os.path.exists(csv_path):
+        try:
+            return pd.read_csv(csv_path).fillna("")
+        except pd.errors.EmptyDataError:
+            return None
+    if allow_xlsx:
+        xlsx_path = os.path.join(os.getcwd(), "resume_data.xlsx")
+        if os.path.exists(xlsx_path):
+            return pd.read_excel(xlsx_path).fillna("")
+    return None
+
+
 @app.route('/highlight', methods=['GET', 'POST'])
 def highlight_keywords():
+    uploaded_folder = session.get("uploaded_folder")
+    df = load_uploaded_resumes_df()
 
+    if df is None:
+        return render_template("highlight.html",
+                               resumes=[],
+                               all_skills=[],
+                               selected_keywords=[],
+                               uploaded_folder=uploaded_folder,
+                               no_data=True)
 
-    # Load your resume data
-    df = pd.read_csv("resume_data.csv")
     resumes = df.to_dict(orient='records')
 
     # Extract all unique skills for the dropdown
     all_skills = set()
-    for s in df['Skills']:
-        if pd.notna(s):
-            skills = [skill.strip() for skill in str(s).split(',')]
+    if 'Skills' in df.columns:
+        for s in df['Skills']:
+            skills = [skill.strip() for skill in str(s).split(',') if skill.strip()]
             all_skills.update(skills)
     all_skills = sorted(list(all_skills))
 
     # Get selected keywords from form
     selected_keywords = request.form.getlist('keywords') if request.method == 'POST' else []
+    selected_set = set(selected_keywords)
 
     # Highlighting logic
     highlighted_resumes = []
     for resume in resumes:
-        content = resume["Skills"]
-        if pd.notna(content):
-            for word in selected_keywords:
-                content = content.replace(word, f"<mark>{word}</mark>")
+        content = str(resume.get("Skills", ""))
+        if content and selected_set:
+            skills_list = [skill.strip() for skill in content.split(',') if skill.strip()]
+            content = ", ".join(
+                f"<mark>{skill}</mark>" if skill in selected_set else skill
+                for skill in skills_list
+            )
         resume["Skills"] = content
         highlighted_resumes.append(resume)
 
     return render_template("highlight.html",
                            resumes=highlighted_resumes,
                            all_skills=all_skills,
-                           selected_keywords=selected_keywords)
+                           selected_keywords=selected_keywords,
+                           uploaded_folder=uploaded_folder,
+                           no_data=False)
 
 # Extract years of experience from resume text
 def extract_experience(text):
@@ -110,38 +139,37 @@ def filter_experience():
 
 @app.route('/insights')
 def insights():
+    uploaded_folder = session.get("uploaded_folder")
+    df = load_uploaded_resumes_df(allow_xlsx=True)
 
-    # Load data from CSV or Excel
-    csv_path = os.path.join(os.getcwd(), 'resume_data.csv')
-    xlsx_path = os.path.join(os.getcwd(), 'resume_data.xlsx')
-
-    if os.path.exists(csv_path):
-        df = pd.read_csv(csv_path)
-    elif os.path.exists(xlsx_path):
-        df = pd.read_excel(xlsx_path)
-    else:
-        return "No resume data file found."
+    if df is None or df.empty:
+        return render_template("insights.html",
+                               skill_labels=[],
+                               skill_counts=[],
+                               cgpa_labels=[],
+                               cgpa_counts=[],
+                               uploaded_folder=uploaded_folder,
+                               no_data=True)
 
     # Handle CGPA column
-    df['CGPA'] = pd.to_numeric(df['CGPA'], errors='coerce')
-    df = df.dropna(subset=['CGPA'])
+    cgpa_series = pd.to_numeric(df['CGPA'], errors='coerce').dropna() if 'CGPA' in df.columns else pd.Series(dtype=float)
 
     # ✅ Create CGPA bins
     cgpa_bins = {
-        "< 6": int((df['CGPA'] < 6).sum()),
-        "6 - 7": int(((df['CGPA'] >= 6) & (df['CGPA'] < 7)).sum()),
-        "7 - 8": int(((df['CGPA'] >= 7) & (df['CGPA'] < 8)).sum()),
-        "8 - 9": int(((df['CGPA'] >= 8) & (df['CGPA'] < 9)).sum()),
-        "9+": int((df['CGPA'] >= 9).sum())
+        "< 6": int((cgpa_series < 6).sum()),
+        "6 - 7": int(((cgpa_series >= 6) & (cgpa_series < 7)).sum()),
+        "7 - 8": int(((cgpa_series >= 7) & (cgpa_series < 8)).sum()),
+        "8 - 9": int(((cgpa_series >= 8) & (cgpa_series < 9)).sum()),
+        "9+": int((cgpa_series >= 9).sum())
     }
 
-    # ✅ Collect skill frequencies
+    # ✅ Collect skill frequencies across all uploaded resumes
     from collections import Counter
 
     all_skills = []
-    for s in df['Skills']:
-        if pd.notna(s):
-            skills = [skill.strip().capitalize() for skill in str(s).split(',')]
+    if 'Skills' in df.columns:
+        for s in df['Skills']:
+            skills = [skill.strip().capitalize() for skill in str(s).split(',') if skill.strip()]
             all_skills.extend(skills)
 
     skill_freq = Counter(all_skills)
@@ -157,7 +185,9 @@ def insights():
                            skill_labels=skill_labels,
                            skill_counts=skill_counts,
                            cgpa_labels=cgpa_labels,
-                           cgpa_counts=cgpa_counts)
+                           cgpa_counts=cgpa_counts,
+                           uploaded_folder=uploaded_folder,
+                           no_data=False)
 
 
 #@app.route("/forgot_password", methods=["GET", "POST"])
@@ -361,20 +391,35 @@ def index():
 
     if request.method == "POST":
         if "process_resumes" in request.form:
-            folder = request.form.get("folder_path")
-
-            # Check if the folder exists
-            if not folder or not os.path.isdir(folder):
-                return render_template("index.html", folder_error=True)
-            else:
+            files = request.files.getlist("resume_files")
+            uploaded_folder = None
+            with tempfile.TemporaryDirectory() as folder:
+                count = 0
+                for file in files:
+                    parts = file.filename.replace("\\", "/").split("/")
+                    if not uploaded_folder and len(parts) > 1 and parts[0]:
+                        uploaded_folder = parts[0]
+                    filename = secure_filename(parts[-1])
+                    if filename.lower().endswith(".pdf"):
+                        count += 1
+                        file.save(os.path.join(folder, f"{count}_{filename}"))
+                if count == 0:
+                    return render_template(
+                        "index.html", folder_error=True
+                    )
                 resumes_data = process_resumes(folder)
-                show_filters = True  # ✅ Enables the filter section
-                return render_template("index.html", resumes=resumes_data, show_filters=show_filters, folder=folder)
+                session["uploaded_folder"] = uploaded_folder
+                session["resume_csv_path"] = os.path.join(os.getcwd(), "resume_data.csv")
+            return render_template(
+                "index.html",
+                resumes=resumes_data,
+                show_filters=True
+            )
 
         elif "apply_filters" in request.form:
-            folder = request.form.get("folder")
-            if folder and os.path.isdir(folder):
-                resumes_data = process_resumes(folder)
+            if os.path.exists("resume_data.csv"):
+                df = pd.read_csv("resume_data.csv").fillna("")
+                resumes_data = df.to_dict(orient="records")
                 filtered_data = resumes_data  # Start with all resumes
 
                 min_cgpa = request.form.get("min_cgpa")

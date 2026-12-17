@@ -132,22 +132,32 @@
 <div class="container">
   <h2 class="mb-4">Keyword Highlights in Resumes</h2>
 
-  <form method="POST" class="mb-4">
-    <label for="keywords" class="mb-2">Select Skills to Highlight:</label>
-    <select name="keywords" multiple class="form-select" id="keywords">
-      {% for skill in all_skills %}
-        <option value="{{ skill }}" {% if skill in selected_keywords %}selected{% endif %}>{{ skill }}</option>
-      {% endfor %}
-    </select>
-    <button type="submit" class="btn btn-success mt-2">Highlight</button>
-  </form>
+  {% if uploaded_folder %}
+    <p class="text-info mb-3">Showing resumes from uploaded folder: <strong>{{ uploaded_folder }}</strong></p>
+  {% endif %}
 
-  {% for resume in resumes %}
-    <div class="resume-box">
-      <h4>{{ resume["Name"] }}</h4>
-      <p>{{ resume["Skills"] | safe }}</p>
+  {% if no_data %}
+    <div class="alert alert-warning" role="alert">
+      No resume data found. Please upload a folder of PDF resumes on the <a href="{{ url_for('index') }}" class="alert-link">Home</a> page first.
     </div>
-  {% endfor %}
+  {% else %}
+    <form method="POST" class="mb-4">
+      <label for="keywords" class="mb-2">Select Skills to Highlight:</label>
+      <select name="keywords" multiple class="form-select" id="keywords">
+        {% for skill in all_skills %}
+          <option value="{{ skill }}" {% if skill in selected_keywords %}selected{% endif %}>{{ skill }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-success mt-2">Highlight</button>
+    </form>
+
+    {% for resume in resumes %}
+      <div class="resume-box">
+        <h4>{{ resume["Name"] or resume["File Name"] }}</h4>
+        <p>{{ resume["Skills"] | safe }}</p>
+      </div>
+    {% endfor %}
+  {% endif %}
 </div>
 
 <!-- JS Scripts -->
